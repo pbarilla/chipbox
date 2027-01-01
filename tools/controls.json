@@ -233,6 +233,7 @@
   "TAPE pad: the song pauses, SELECT is the tape dial",
   "LATCH pad: with it on, a tap holds a pad and the next tap lets it go",
   "Drums: add them under any console. SEQ opens the 11 lanes: a black key picks the drum, the white keys place it on the 16 steps, the same hit again takes it away, ENV held makes it an accent",
-  "Hold SEL on a channel to copy it, or on a project in the project list"
+  "Hold SEL on a channel to copy it, or on a project in the project list",
+  "Hold To Undo in the menu's Settings: LFO has to be held, so a tap can't undo by accident"
  ]
 }

@@ -1,0 +1,50 @@
+# Hold To Undo is off at first: a tap on LFO undoes. Then on in Settings: a tap only shows the hint, a hold undoes one step (one only, however long), and nothing shows with nothing to undo
+100 held 0x100
+180 held 0
+600 btn 11
+1000 keys 0x1
+1100 keys 0
+2200 held 0x20
+2200 btn 5
+2280 held 0
+2400 shot
+5400 held 0x80
+5500 held 0x180
+5700 held 0
+6100 enc 0 1
+6300 btn 1
+6600 enc 0 1
+6700 enc 0 1
+6800 enc 0 1
+6900 enc 0 1
+7000 enc 0 1
+7300 btn 1
+7700 shot
+7900 held 0x100
+7980 held 0
+8800 keys 0x4
+8900 keys 0
+9900 keys 0x10
+10000 keys 0
+11000 shot
+11200 held 0x20
+11200 btn 5
+11300 held 0
+11400 shot
+13500 shot
+13700 held 0x20
+13700 btn 5
+14000 shot
+14500 shot
+16500 shot
+16600 held 0
+16800 held 0x20
+16800 btn 5
+17600 held 0
+19000 shot
+19200 held 0x20
+19200 btn 5
+19300 shot
+20100 held 0
+20200 shot
+22500 end

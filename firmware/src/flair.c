@@ -80,10 +80,20 @@ static void flair_frame(uint32_t kind, uint32_t ms, uint32_t arg, const theme_t 
         wave_make(&chan[c].in, wv);
         for (i = 0; i < 64; i++) cv_rect(40 + i * 3, 36 - wv[(i / 2 + (int32_t)(ms / 60u)) & 31] * 28 / 15, 3, 3, at->acc);
         break; }
-    case AN_UNDO: {                                 /* an eraser rubs out a scribble, crumbs falling; no scribble when there was nothing to undo */
+    case AN_UNDO: {                                 /* an eraser rubs out a scribble, crumbs falling; arg 2: it waits by the scribble, with what to do under it */
+        if (arg == 2u) {
+            for (i = 0; i < 8; i++) {
+                const int32_t zx = 108 + i * 8, ya = i & 1 ? 5 : 17, yb = i & 1 ? 17 : 5;
+                cv_line(zx, ya, zx + 8, yb, R_WHITE); cv_line(zx + 1, ya, zx + 9, yb, R_WHITE);
+            }
+            cv_rect(68, 4, 34, 15, RGB(236, 236, 242)); cv_rect(82, 4, 6, 15, RGB(70, 120, 220));
+            cv_rect(88, 4, 14, 15, RGB(244, 128, 150)); cv_rect(88, 4, 14, 3, RGB(255, 170, 185)); cv_rect(68, 17, 34, 2, RGB(150, 150, 165));
+            cv_text(120 - text_w(&FONT_S, "Hold to undo") / 2, 23, &FONT_S, "Hold to undo", R_WHITE);
+            break;
+        }
         int32_t front = ms < 520u ? ease(ms, 520, 44, 196) : 196 + (int32_t)(ms - 520u) / 3, zx;
         uint16_t pk = RGB(244, 128, 150);
-        if (arg) for (zx = 56; zx < 190; zx += 8) if (zx + 8 > front) {
+        for (zx = 56; zx < 190; zx += 8) if (zx + 8 > front) {
             int32_t ya = (zx / 8) & 1 ? 12 : 31, yb = (zx / 8) & 1 ? 31 : 12;
             cv_line(zx, ya, zx + 8, yb, R_WHITE); cv_line(zx + 1, ya, zx + 9, yb, R_WHITE);
         }

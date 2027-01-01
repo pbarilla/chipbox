@@ -111,7 +111,7 @@ JOBS = [
     ("q-edit", ["EDIT"], "m_seq_clear", (), True), ("q-play", ["PLAY"], "m_seq_play", (), True), ("q-page", ["ALGORITHM"], "m_seq_page", (), True),
     ("q-oct", ["OCT-", "OCT+"], "m_seq_oct", (), True), ("q-home", ["HOME"], "m_rack_notes", (), True),
     ("r-rec", ["REC"], "m_rec_deck", (), True), ("r-play", [], "m_rec_play", (), False), ("r-slow", ["SELECT"], "m_rec_tape", (), True),
-    ("u-lfo", ["LFO"], "m_undo", (), True),
+    ("u-lfo", ["LFO"], "m_undo", (), True), ("u-hold", ["LFO"], "u_hold", (), True),
     ("b-oct", ["OCT-"], "m_bass_oct", (), True), ("b-key", [], "m_bass_seq", (), False),
     ("st-oct", ["OCT+"], "m_stabs_oct", (), True), ("st-keys", [], "m_stabs_seq", (), False),
     ("t-chip", ["HOME"], "m_chip_sms", (), True), ("t-vol", ["KNOB2"], "m_chip_sms_vol", (), True),

@@ -92,6 +92,7 @@ static const mpage_t MP_MENU[] = {
     {"Masterclasses", M_OCTU | M_HOME | M_SMALL, "The gold lessons are masterclasses. A page to read comes up: press OCT+ to go on, HOME to put it away, GLO to bring it back."},
     {"Switches", M_OCTU | M_SMALL, "Quick Start Always and Projects At Start act when you switch on. Show Tips turns the tips on or off."},
     {"Look", M_OCTU | M_SMALL, "Dancing Animations lets the little critters walk across the top bar when nothing happens. Show Battery puts the battery in the top bar."},
+    {"Hold To Undo", M_LFO | M_OCTU | M_SMALL, "There is no redo. With Hold To Undo on, a tap on LFO only reminds you. Hold it to undo one change, and again for the one before."},
     {"MIDI Clock", M_OCTU | M_SMALL, "Press OCT+ to cycle Off, Send and Follow. Send gives the clock to other gear. Follow takes tempo, start and stop from it."},
     {"Brothers Link", M_OCTU | M_SMALL, "Open Brothers Link in the menu. Set Sync to Lead on one FM-1 and Follow on the others. Press OCT+ to change it. Sync is Off every time you switch on."},
     {"Link options", M_OCTU | M_SMALL, "Sidechain ducks to the leader's kicks. Patterns follows its page, and skips one with nothing in it. Punch-in FX copies its pads 1 to 8. Key moves your notes to its key."},
