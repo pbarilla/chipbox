@@ -511,6 +511,7 @@ static void app_main(void)
     inst_flag = &set.demo; inst_set = &set; inst_n = sizeof set;                    /* set.demo: quick start on every start, project browser on every start */
     rack_tails = set.an[2] >> 7;                        /* set.an[2]: the boot screen in bits 0-4, no critters in bit 5, no battery in bit 6, note tails in bit 7 */
     opt_noanim = set.an[2] >> 5 & 1u; opt_nobat = set.an[2] >> 6 & 1u;
+    opt_undohold = set.an[0] >> 7;                      /* set.an[0]: the analog stage (always AN_HW) in the low bits, hold to undo in bit 7 */
 #if !defined(CHIPBOX_HOST) || defined(BOOT_DEMO)
     {                                                   /* the next power-on screen in the list; set.an[2] (unused) remembers the last */
         uint32_t last = (set.an[2] & 31u) < BOOT_N ? set.an[2] & 31u : 0u, n = (last + 1u) % BOOT_N;
@@ -537,6 +538,7 @@ static void app_main(void)
         if (set.an[k] >= AN_COUNT[k]) set.an[k] = AN_COUNT[k] > 1u ? 1u : 0u;
     set.an[CHIP_NES] = set.an[CHIP_GB] = AN_HW;     /* always the analog stage */
     for (k = 0; k < 2u; k++) analog_mode[k] = set.an[k];
+    set.an[0] |= (uint8_t)(opt_undohold << 7);         /* (after the clamp and analog_mode, which want the plain value) */
 
 #define FACTORY_RESET() do {                                                            /* the menu's Factory Reset, and MIDI CC 109 (a test) */ \
     if (les_on) les_exit(); \
@@ -790,13 +792,22 @@ static void app_main(void)
         if ((b & (1u << BTN_ARP)) && !menu_on && !pick_on) {          /* ARP: note tails on or off */
             rack_tails ^= 1u; set.an[2] = (uint8_t)((set.an[2] & 127u) | rack_tails << 7); dirty = 1; t_change = fm1_ms; rack_inval = 1;
         }
-        if ((b & (1u << BTN_LFO)) && !menu_on && !pick_on) {          /* LFO: undo */
+        uint32_t undo_do = 0;                           /* LFO: undo, at once or (Hold To Undo, not in a lesson) when it has been held */
+        {   static uint32_t lfo_t0, lfo_arm;
+            if ((b & (1u << BTN_LFO)) && !menu_on && !pick_on) {
+                if (!opt_undohold || les_on) undo_do = 1;
+                else if (undo_can()) { lfo_arm = 1; lfo_t0 = fm1_ms; anim_cont(AN_UNDO, 2, 1400u); }       /* the eraser waits: "Hold to undo" */
+            }
+            if (!(fm1_in.buttons >> BTN_LFO & 1u) || menu_on || pick_on) lfo_arm = 0;
+            if (lfo_arm && fm1_ms - lfo_t0 >= 600u) { lfo_arm = 0; undo_do = 1; }       /* one step a hold */
+        }
+        if (undo_do) {
             uint32_t vv = seq_view, sc = song_cur;
             if (undo_go() == 0) {
                 if (vv < page_n) seq_view = (uint8_t)vv;
                 if (sc <= song_len) song_cur = sc;
                 rack_inval = 1; rack_rm = 0; chip_drawn = ~0u; redraw = 1; anim_start(AN_UNDO, 1);
-            } else anim_start(AN_UNDO, 0);
+            }                                           /* (nothing to undo: nothing shows) */
         }
         undo_tick();
         if ((b & (1u << BTN_SAVE)) && !proj_is_demo(proj_cur) && !proj_lock && !les_on) { add_aud_stop(); if (proj_save(proj_cur) == 0) { proj_dirty = 0; proj_t_saved = fm1_ms | 1u; anim_start(AN_SAVE, 0); } }
@@ -876,6 +887,7 @@ static void app_main(void)
                         if (id == SI_ANIM) opt_noanim ^= 1u; else opt_nobat ^= 1u;
                         set.an[2] = (uint8_t)((set.an[2] & 0x9Fu) | opt_noanim << 5 | opt_nobat << 6); dirty = 1; t_change = fm1_ms; sys_open(set.demo, menu_sel); hdr_force = 1;
                     }
+                    else if (id == SI_UNDO) { opt_undohold ^= 1u; set.an[0] = (uint8_t)((set.an[0] & 0x7Fu) | opt_undohold << 7); dirty = 1; t_change = fm1_ms; sys_open(set.demo, menu_sel); }       /* Hold To Undo */
                     else if (id == SI_CLK) { clk_mode = (uint8_t)((clk_mode + 1u) % 3u); bt_pack(); if (clk_mode != 2u) ext_on = 0; dirty = 1; t_change = fm1_ms; sys_open(set.demo, menu_sel); }       /* off, send, follow */
                     else { set.demo ^= (uint8_t)(id == SI_QS ? QS_ALWAYS : id == SI_PICK ? QS_PICK : QS_NOTIPS); dirty = 1; t_change = fm1_ms; sys_open(set.demo, menu_sel); }       /* a switch: the line says Yes or No */
                 } else if (menu_kind == MK_BT) {                                    /* Sync, (Status), Sidechain, Patterns */

@@ -73,7 +73,7 @@ static uint32_t menu_n, menu_top, menu_on, menu_dirty, menu_pick, menu_sel;     
 #define QS_NOTIPS 4u                             /* tips off (a new device has them on) */
 #define QS_INSTALLED 8u                          /* an install started from here: the next boot of Chipbox is a fresh one (if there are no projects) */
 static mline_t SYSM[7] = {MH("Menu"), ML(""), ML(""), ML(""), ML(""), ML(""), ML("")};
-enum { SI_NONE, SI_LES, SI_SET, SI_SYNC, SI_RST, SI_QS, SI_PICK, SI_TIPS, SI_ANIM, SI_BAT, SI_CLK, SI_BT, SI_DEMO, SI_FACT };      /* what a menu line does */
+enum { SI_NONE, SI_LES, SI_SET, SI_SYNC, SI_RST, SI_QS, SI_PICK, SI_TIPS, SI_ANIM, SI_BAT, SI_UNDO, SI_CLK, SI_BT, SI_DEMO, SI_FACT };      /* what a menu line does */
 static uint8_t sys_id[7];                        /* the id of each line of the open menu */
 static uint32_t sys_group;                       /* 0 the top, 1 Settings, 2 Sync and Link, 3 Reset */
 static mline_t BTM[8] = {MH("Brothers Link"), ML(""), ML(""), ML(""), ML(""), ML(""), ML(""), ML("Demo: Load")};            /* the Bluetooth page: Sync, Status, Sidechain, Patterns, Punch-in FX, Key */
@@ -104,6 +104,7 @@ static void sys_open(uint32_t fl, uint32_t at)
         SYS_LINE(SI_TIPS, fl & QS_NOTIPS ? "Show Tips: No" : "Show Tips: Yes");
         SYS_LINE(SI_ANIM, opt_noanim ? "Dancing Animations: No" : "Dancing Animations: Yes");
         SYS_LINE(SI_BAT, opt_nobat ? "Show Battery: No" : "Show Battery: Yes");
+        SYS_LINE(SI_UNDO, opt_undohold ? "Hold To Undo: Yes" : "Hold To Undo: No");
     } else if (sys_group == 2u) {
         SYS_LINE(SI_CLK, clk_mode == 1u ? "MIDI Clock: Send" : clk_mode == 2u ? "MIDI Clock: Follow" : "MIDI Clock: Off");
         SYS_LINE(SI_BT, "Brothers Link");

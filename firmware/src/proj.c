@@ -227,6 +227,7 @@ static void undo_tick(void)                     /* main loop: a quiet moment clo
     if (undo_open && fm1_ms - undo_t > 600u) { undo_close(); undo_open = 0; }
 }
 static void undo_reset(void) { undo_cnt = 0; undo_used = 0; undo_base_ok = 0; undo_open = 0; }
+static int undo_can(void) { return undo_base_ok && (undo_open || undo_cnt); }      /* there is a step to go back to */
 static int undo_go(void)                        /* 0: stepped back one */
 {
     if (!undo_base_ok) return -1;

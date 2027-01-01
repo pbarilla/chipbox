@@ -652,6 +652,7 @@ static void anim_frame(const theme_t *t, uint32_t chip)
 /* the battery: its divider read every 2 s, smoothed, in four segments; the numbers are Drumlab's, calibrated on the bench (10 bit reading at 3.3 V and at 4.2 V) */
 #define BAT_EMPTY 495u
 #define BAT_FULL 650u
+static uint8_t opt_undohold;                    /* set.an[0] bit 7, off until you turn it on: a tap on LFO only says so, holding it undoes */
 static uint8_t opt_noanim, opt_nobat;           /* set.an[2] bits 5 and 6, stored inverted so a new device has both on: the critters that walk by, the battery in the top bar */
 static uint32_t bat_raw, bat_pct, bat_ms;
 static void bat_poll(void)
